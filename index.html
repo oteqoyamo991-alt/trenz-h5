@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Trenz | TikTok 新手卖家需求诊断</title>
+  <style>
+    :root {
+      --bg: #f6efe7;
+      --bg-strong: #fffaf4;
+      --surface: rgba(255, 252, 247, 0.92);
+      --card: #fffdf9;
+      --text: #201813;
+      --muted: #6f6358;
+      --line: #e4d4c5;
+      --accent: #bb6138;
+      --accent-strong: #944b2c;
+      --accent-soft: #f6e9e0;
+      --ok: #396f57;
+      --shadow: 0 20px 50px rgba(69, 45, 28, 0.10);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: linear-gradient(180deg, #efe5d9 0%, #f7f2ea 40%, #fbf8f4 100%);
+    }
+
+    body {
+      margin: 0;
+      color: var(--text);
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.8), transparent 24%),
+        radial-gradient(circle at 88% 16%, rgba(187,97,56,0.14), transparent 18%),
+        linear-gradient(180deg, #efe5d9 0%, #f7f2ea 40%, #fbf8f4 100%);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 48px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border: 1px solid rgba(255,255,255,0.72);
+      border-radius: 20px;
+      background: rgba(255,251,246,0.68);
+      box-shadow: 0 10px 26px rgba(53, 35, 20, 0.06);
+      backdrop-filter: blur(10px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      box-shadow: 0 12px 24px rgba(148, 75, 44, 0.24);
+      flex: 0 0 auto;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.2;
+    }
+
+    .brand-copy span,
+    .nav-note {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      margin-top: 18px;
+      padding: 34px;
+      border: 1px solid rgba(255,255,255,0.7);
+      border-radius: 30px;
+      background:
+        linear-gradient(135deg, rgba(255,251,246,0.96), rgba(245,234,224,0.94)),
+        linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0.12));
+      box-shadow: var(--shadow);
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::before {
+      width: 260px;
+      height: 260px;
+      top: -90px;
+      right: -50px;
+      background: radial-gradient(circle, rgba(187,97,56,0.18), rgba(187,97,56,0));
+    }
+
+    .hero::after {
+      width: 200px;
+      height: 200px;
+      left: -40px;
+      bottom: -70px;
+      background: radial-gradient(circle, rgba(57,111,87,0.15), rgba(57,111,87,0));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border: 1px solid rgba(187,97,56,0.18);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.55);
+      color: var(--accent-strong);
+      font-size: 13px;
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+      gap: 24px;
+      align-items: center;
+      margin-top: 18px;
+    }
+
+    .hero-copy h1 {
+      margin: 0 0 14px;
+      font-size: 44px;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-copy p {
+      margin: 0;
+      max-width: 700px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    .hero-actions,
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border: 0;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, opacity 0.18s ease;
+    }
+
+    .button:hover {
+      transform: translateY(-1px);
+    }
+
+    .button-primary {
+      color: #fff;
+      background: linear-gradient(180deg, var(--accent), var(--accent-strong));
+      box-shadow: 0 14px 26px rgba(148, 75, 44, 0.24);
+    }
+
+    .button-secondary {
+      color: var(--text);
+      background: rgba(255,255,255,0.72);
+      border: 1px solid rgba(228,212,197,0.95);
+    }
+
+    .hero-card,
+    .panel,
+    .notice,
+    .summary-box,
+    .talk-box,
+    .trust-box {
+      border: 1px solid rgba(255,255,255,0.76);
+      background: var(--surface);
+      box-shadow: 0 14px 34px rgba(53, 35, 20, 0.08);
+    }
+
+    .hero-card {
+      padding: 22px;
+      border-radius: 24px;
+    }
+
+    .hero-card h3,
+    .panel-title,
+    .result-header h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .hero-card p,
+    .note-list,
+    .summary,
+    .talk-box p,
+    .trust-box p,
+    .footer,
+    .status {
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 14px;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .metric {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+    }
+
+    .metric strong {
+      font-size: 14px;
+    }
+
+    .metric span {
+      color: var(--ok);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .main-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 22px;
+      margin-top: 22px;
+      align-items: start;
+    }
+
+    .panel {
+      padding: 24px;
+      border-radius: 24px;
+    }
+
+    .sticky {
+      position: sticky;
+      top: 16px;
+    }
+
+    .notice {
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      border-radius: 18px;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .question + .question {
+      margin-top: 22px;
+    }
+
+    .question-title {
+      margin: 0 0 12px;
+      font-size: 17px;
+    }
+
+    .options {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option {
+      display: block;
+      cursor: pointer;
+    }
+
+    .option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option:hover .option-card {
+      transform: translateY(-1px);
+    }
+
+    .dot {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #ccb49f;
+      border-radius: 50%;
+      flex: 0 0 auto;
+      transition: border-color 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .option-text {
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .option input:checked + .option-card {
+      border-color: rgba(187,97,56,0.48);
+      background: linear-gradient(180deg, #fff7f0 0%, #fffdf9 100%);
+      box-shadow: 0 14px 28px rgba(187,97,56,0.10);
+    }
+
+    .option input:checked + .option-card .dot {
+      border-color: var(--accent);
+      background: radial-gradient(circle, var(--accent) 45%, #fff 47%);
+      box-shadow: 0 0 0 5px rgba(187,97,56,0.12);
+    }
+
+    .result-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .result-badge {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-strong);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .summary-box,
+    .talk-box,
+    .trust-box {
+      padding: 16px;
+      border-radius: 18px;
+    }
+
+    .summary-box {
+      background: rgba(255, 253, 249, 0.92);
+    }
+
+    .summary {
+      white-space: pre-wrap;
+      min-height: 220px;
+    }
+
+    .talk-box,
+    .trust-box {
+      margin-top: 14px;
+    }
+
+    .talk-box strong,
+    .trust-box strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 15px;
+    }
+
+    .status {
+      margin-top: 14px;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .sticky {
+        position: static;
+      }
+
+      .hero-copy h1 {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page {
+        padding: 12px 12px 28px;
+      }
+
+      .nav,
+      .hero,
+      .panel {
+        border-radius: 18px;
+      }
+
+      .nav {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        padding: 22px 18px;
+      }
+
+      .hero-copy h1 {
+        font-size: 30px;
+      }
+
+      .hero-copy p,
+      .option-text,
+      .summary,
+      .talk-box p,
+      .trust-box p {
+        font-size: 14px;
+      }
+
+      .hero-actions,
+      .actions {
+        flex-direction: column;
+      }
+
+      .button {
+        width: 100%;
+      }
+
+      .panel {
+        padding: 18px 16px;
+      }
+
+      .summary {
+        min-height: 160px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="nav">
+      <div class="brand">
+        <div class="brand-mark">T</div>
+        <div class="brand-copy">
+          <strong>Trenz 需求诊断页</strong>
+          <span>单文件 H5，可直接用于手机浏览和静态托管</span>
+        </div>
+      </div>
+      <div class="nav-note">如果要变成手机链接，只需把这个 HTML 上传到任意静态托管平台</div>
+    </section>
+
+    <section class="hero">
+      <div class="eyebrow">TikTok 新手卖家 / 需求预诊断</div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>先判断你现在最该解决哪一步，再决定怎么用 Trenz。</h1>
+          <p>
+            这是一页适合手机端打开的诊断页。用户只要点选几项当前状态，就能快速得到一段可复制的诊断结论，
+            适合私域沟通、线索预筛选、销售前置沟通和需求收集。
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#diagnosis">开始诊断</a>
+            <button class="button button-secondary" id="jumpTalkBtn" type="button">直接查看回复模板</button>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <h3>这个版本已针对手机端处理</h3>
+          <p>保留单文件结构，不依赖本地接口，不需要额外资源，适合直接上传成可访问链接。</p>
+          <div class="metric-list">
+            <div class="metric">
+              <strong>页面结构</strong>
+              <span>移动优先</span>
+            </div>
+            <div class="metric">
+              <strong>交互方式</strong>
+              <span>触屏友好</span>
+            </div>
+            <div class="metric">
+              <strong>分享形式</strong>
+              <span>静态链接可用</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="main-grid" id="diagnosis">
+      <section class="panel">
+        <div class="notice">
+          <strong>使用方式</strong>
+          <div class="status">
+            让用户按实际情况勾选即可。右侧会实时生成一段适合直接发给顾问或销售的描述。
+          </div>
+        </div>
+
+        <form id="diagnosisForm">
+          <div class="question">
+            <h3 class="question-title">1. 你目前处于哪个阶段？</h3>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="stage" value="准备开始" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">还没正式开始，正在判断方向和值不值得做</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="stage" value="刚开始做" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">已经开始做了，但很多动作还没跑顺</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="stage" value="已运营但效率低" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">已经在运营，但整体效率不高、节奏不稳</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h3 class="question-title">2. 你现在最卡的环节是什么？</h3>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="pain" value="选品" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">不知道该做什么产品，缺少判断依据</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="pain" value="内容" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">内容产出跟不上，脚本和素材组织效率低</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="pain" value="账号管理" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">账号日常管理和执行动作比较乱，协同效率低</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="pain" value="综合" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">问题不是单点，更像整体路径还没有理顺</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h3 class="question-title">3. 你现在主要是什么协作方式？</h3>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="team" value="个人" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">主要是自己在做，需要低门槛、快执行</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="team" value="小配合" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">有少量配合人员，但分工和节奏还不够稳定</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="team" value="小团队" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">已经有小团队，需要提升标准化和协同效率</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="team" value="未开始" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">还没进入正式执行阶段，先判断切入点更重要</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h3 class="question-title">4. 你之前对这类工具的使用情况是？</h3>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="tool" value="没用过" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">还没系统用过，更关注是否容易上手</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="tool" value="接触过一些" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">接触过一些，但还没形成稳定方法</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="tool" value="效果一般" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">以前用过类似工具，但对实际效率提升不明显</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="tool" value="不确定" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">还不确定自己到底需不需要工具，想先看价值</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="question">
+            <h3 class="question-title">5. 你现阶段最想优先解决什么？</h3>
+            <div class="options">
+              <label class="option">
+                <input type="radio" name="goal" value="产品方向" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">先找到更适合切入的产品方向</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="goal" value="内容产出" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">先把内容生产跑起来，能稳定输出</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="goal" value="降低管理成本" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">先降低账号管理和日常运营成本</span>
+                </span>
+              </label>
+              <label class="option">
+                <input type="radio" name="goal" value="明确切入点" />
+                <span class="option-card">
+                  <span class="dot"></span>
+                  <span class="option-text">先搞清楚到底应该从哪一步开始</span>
+                </span>
+              </label>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <aside class="panel sticky">
+        <div class="result-header">
+          <h3>你的当前建议</h3>
+          <div class="result-badge">实时生成</div>
+        </div>
+
+        <div class="summary-box">
+          <div class="summary" id="summary">请选择左侧问题，我会根据你的情况生成一段诊断建议。
+
+你也可以直接把自己做到哪一步、最卡的是什么、最想先解决什么发给我，我会按你的情况判断更适合先从哪里切入。</div>
+        </div>
+
+        <div class="talk-box">
+          <strong>建议你这样直接反馈需求</strong>
+          <p id="quickTemplate">我现在做到这一步：
+我最卡的问题是：
+我最想优先解决的是：</p>
+        </div>
+
+        <div class="trust-box">
+          <strong>为什么 Trenz 更适合新手卖家</strong>
+          <p>
+            重点不是把一堆复杂功能堆给用户，而是把原本零散、复杂的选品分析、内容生产和日常运营动作，
+            尽量收束成更容易理解、更容易执行的流程。
+          </p>
+        </div>
+
+        <div class="actions">
+          <button class="button button-primary" id="copyBtn" type="button">复制诊断结果</button>
+          <button class="button button-secondary" id="contactBtn" type="button">加入回复模板</button>
+          <button class="button button-secondary" id="resetBtn" type="button">重新选择</button>
+        </div>
+
+        <div class="status" id="statusText">复制后，可以直接把结果发给客户、顾问或销售继续沟通。</div>
+      </aside>
+    </section>
+
+    <footer class="footer">
+      这是一个可直接部署的单页文件。想变成手机可打开的链接时，把当前 HTML 上传到静态托管平台即可。
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById("diagnosisForm");
+    const inputs = Array.from(document.querySelectorAll("input[type='radio']"));
+    const summaryEl = document.getElementById("summary");
+    const statusText = document.getElementById("statusText");
+    const quickTemplate = document.getElementById("quickTemplate").textContent.trim();
+
+    const defaultSummary =
+      "请选择左侧问题，我会根据你的情况生成一段诊断建议。\n\n你也可以直接把自己做到哪一步、最卡的是什么、最想先解决什么发给我，我会按你的情况判断更适合先从哪里切入。";
+
+    function getValue(name) {
+      const checked = document.querySelector(`input[name="${name}"]:checked`);
+      return checked ? checked.value : "";
+    }
+
+    function pickCoreSuggestion(pain, goal) {
+      if (pain === "选品" || goal === "产品方向") {
+        return "你当前最应该优先解决的是选品和方向判断。先把产品方向看准，再投入内容和运营，试错成本会低很多。";
+      }
+      if (pain === "内容" || goal === "内容产出") {
+        return "你当前最应该优先解决的是内容产出能力。先把脚本、素材和内容节奏跑顺，后续转化和优化才有基础。";
+      }
+      if (pain === "账号管理" || goal === "降低管理成本") {
+        return "你当前最应该优先解决的是账号运营和管理效率。先把流程理顺，再放大执行，会更稳。";
+      }
+      return "你现在更像处在整体路径梳理阶段。最重要的不是同时解决所有问题，而是先明确优先顺序。";
+    }
+
+    function buildStageNote(stage) {
+      const map = {
+        "准备开始": "你目前还处在准备阶段，这时越早把方向判断清楚，后面的试错成本就越低。",
+        "刚开始做": "你已经开始执行了，接下来重点是尽快找出最值得优先打通的关键环节。",
+        "已运营但效率低": "你已经进入执行阶段，当前更需要的是效率优化和流程收束，而不是继续增加零散动作。"
+      };
+      return map[stage] || "";
+    }
+
+    function buildTeamNote(team) {
+      const map = {
+        "个人": "你现在更偏个人作战，所以更适合低门槛、容易复制、上手快的方式。",
+        "小配合": "你已经有基础配合，下一步更重要的是把分工和交付动作尽量标准化。",
+        "小团队": "你已经有小团队参与，说明你对协同效率和流程统一的要求会更高。",
+        "未开始": "你还没正式进入执行阶段，所以先判断切入点，比急着上工具更重要。"
+      };
+      return map[team] || "";
+    }
+
+    function buildToolNote(tool) {
+      const map = {
+        "没用过": "你还没有系统使用过这类工具，因此是否容易上手会是一个关键判断点。",
+        "接触过一些": "你已经接触过一些工具，下一步更重要的是判断它是否真的能减少你的工作量。",
+        "效果一般": "你之前用过工具但效果一般，说明你更需要能真正落地并提升效率的方法，而不只是功能堆叠。",
+        "不确定": "你目前还不确定是否需要工具，所以更适合先围绕实际业务问题判断价值。"
+      };
+      return map[tool] || "";
+    }
+
+    function buildGoalNote(goal) {
+      const map = {
+        "产品方向": "如果你最关心的是产品方向，建议先把市场机会和参考路径看清楚。",
+        "内容产出": "如果你最关心的是内容产出，重点是先把脚本组织和素材调度方式跑顺。",
+        "降低管理成本": "如果你最关心的是管理成本，优先级会更偏向日常运营流程的简化。",
+        "明确切入点": "如果你最关心的是切入点，现在最重要的是先把顺序判断清楚。"
+      };
+      return map[goal] || "";
+    }
+
+    function buildResult() {
+      const stage = getValue("stage");
+      const pain = getValue("pain");
+      const team = getValue("team");
+      const tool = getValue("tool");
+      const goal = getValue("goal");
+
+      if (!stage && !pain && !team && !tool && !goal) {
+        return defaultSummary;
+      }
+
+      const parts = [];
+      parts.push(pickCoreSuggestion(pain, goal));
+
+      const stageNote = buildStageNote(stage);
+      const teamNote = buildTeamNote(team);
+      const toolNote = buildToolNote(tool);
+      const goalNote = buildGoalNote(goal);
+
+      if (stageNote) parts.push(stageNote);
+      if (teamNote) parts.push(teamNote);
+      if (toolNote) parts.push(toolNote);
+      if (goalNote) parts.push(goalNote);
+
+      parts.push("Trenz 更核心的价值，不只是数据分析和 AI 内容能力本身，而是把原本复杂的选品、内容和运营动作尽量变成更容易执行的流程。");
+      parts.push("你可以直接把你现在做到哪一步、最卡的是什么、最想先解决什么发给我，我会继续帮你判断最合适的切入方式。");
+
+      return parts.join("\n\n");
+    }
+
+    function updateAll() {
+      summaryEl.textContent = buildResult();
+      statusText.textContent = "复制后，可以直接把结果发给客户、顾问或销售继续沟通。";
+    }
+
+    inputs.forEach((input) => {
+      input.addEventListener("change", updateAll);
+    });
+
+    document.getElementById("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(summaryEl.textContent);
+        statusText.textContent = "诊断结果已复制，可以直接粘贴发送。";
+      } catch (error) {
+        statusText.textContent = "当前环境不支持自动复制，请手动复制右侧内容。";
+      }
+    });
+
+    document.getElementById("contactBtn").addEventListener("click", () => {
+      summaryEl.textContent = `${buildResult()}\n\n建议按下面格式继续沟通：\n${quickTemplate}`;
+      statusText.textContent = "我已经把便于直接回复的模板加入结果中了。";
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      form.reset();
+      summaryEl.textContent = defaultSummary;
+      statusText.textContent = "已清空选择，可以重新开始诊断。";
+    });
+
+    document.getElementById("jumpTalkBtn").addEventListener("click", () => {
+      document.getElementById("diagnosis").scrollIntoView({ behavior: "smooth", block: "start" });
+      statusText.textContent = "你可以先完成诊断，或直接使用右侧模板继续沟通。";
+    });
+  </script>
+</body>
+</html>
